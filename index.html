@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Join our family on SpendEasy</title>
+<meta name="description" content="Download the app and join">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#0B5F58">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Join our family on SpendEasy">
+<meta property="og:description" content="Download the app and join">
+<meta property="og:url" content="https://suryaavit.github.io/spendeasy-app/">
+<meta property="og:image" content="https://suryaavit.github.io/spendeasy-app/card.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icon.png">
+<style>
+*{box-sizing:border-box;margin:0}
+body{background:#fff;color:#141817;font:16px/24px Roboto,system-ui,sans-serif}
+main{max-width:440px;margin:0 auto;padding:16px 16px 40px}
+img{display:block;width:100%;height:auto;border-radius:16px}
+h1{font-size:24px;line-height:32px;margin:24px 0 4px}
+.muted{color:#5F6866}
+.btn{display:flex;align-items:center;justify-content:center;min-height:52px;border-radius:16px;font-weight:700;text-decoration:none;margin-top:12px;padding:0 16px}
+.main{background:#0B5F58;color:#fff}.soft{background:#EAF4EC;color:#0B5F58}
+.btn:focus-visible{outline:3px solid #141817;outline-offset:2px}
+.code{margin-top:24px}.code b{display:block;font-size:28px;line-height:36px;letter-spacing:1px;user-select:all}
+h2{font-size:17px;line-height:24px;margin:28px 0 8px}
+ol{padding-left:22px}li{margin-bottom:8px}
+#missing{background:#EAF4EC;border-radius:16px;padding:12px 16px;margin-top:16px}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main>
+<img src="card.jpg" width="1200" height="630" alt="">
+<h1 id="title">Get SpendEasy</h1>
+<p class="muted" id="intro">Keep your home expenses together.</p>
+<p id="missing" role="status" hidden>SpendEasy isn't on this phone yet. Download it first.</p>
+<a class="btn main" id="get" href="https://github.com/SuryaAVit/spendeasy-app/releases/latest/download/SpendEasy.apk">Download the app</a>
+<a class="btn soft" id="open" href="#" hidden>Open my invitation</a>
+<p class="muted" id="iphone" hidden>SpendEasy works on Android phones only. Open this link on an Android phone.</p>
+<div class="code" id="codebox" hidden><span class="muted">Your code</span><b id="code"></b></div>
+<section id="how">
+<h2>First time?</h2>
+<ol>
+<li>Download the app (113 MB) and open the file.</li>
+<li>If your phone asks, allow installing from your browser.</li>
+<li>Open SpendEasy and sign in.</li>
+<li id="last" hidden>Come back here and tap <strong>Open my invitation</strong>. If it asks for a code, type the one above.</li>
+</ol>
+</section>
+</main>
+<script>
+function show(){
+  var $=function(id){return document.getElementById(id)};
+  var code=location.hash.slice(1).toUpperCase().replace(/[^A-Z0-9]/g,'');
+  var invited=code.length===8, apple=/iPhone|iPad|iPod/.test(navigator.userAgent);
+  $('title').textContent=invited?"You're invited to a family":'Get SpendEasy';
+  $('intro').textContent=invited?'Download SpendEasy, then open your invitation.':'Keep your home expenses together.';
+  $('open').hidden=!invited||apple; $('codebox').hidden=!invited; $('last').hidden=!invited;
+  $('iphone').hidden=!apple; $('get').hidden=apple; $('how').hidden=apple;
+  $('missing').hidden=location.search!=='?get'||apple;
+  if(invited){
+    $('code').textContent=code.slice(0,4)+'-'+code.slice(4);
+    var back=location.origin+location.pathname+'?get#'+code;
+    $('open').href='intent://family-join?code='+code+'#Intent;scheme=spendeasy;package=com.spendeasy.app;S.browser_fallback_url='+encodeURIComponent(back)+';end';
+  }
+}
+show(); addEventListener('hashchange',show);
+</script>
+</body>
+</html>
